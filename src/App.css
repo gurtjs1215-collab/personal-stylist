@@ -13,6 +13,11 @@
   height: 56px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
 }
 
 .header-inner {
@@ -33,6 +38,24 @@
   letter-spacing: -0.3px;
 }
 
+.back-btn {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--text-h);
+  border-color: var(--text);
+}
+
 /* ── 메인 ── */
 .main {
   flex: 1;
@@ -42,7 +65,7 @@
   padding: 48px 20px 64px;
 }
 
-/* ── 카드 ── */
+/* ── 입력 카드 ── */
 .card {
   width: 100%;
   max-width: 480px;
@@ -241,6 +264,16 @@
   pointer-events: none;
 }
 
+/* ── 에러 ── */
+.error-msg {
+  font-size: 14px;
+  color: #e53e3e;
+  background: rgba(229, 62, 62, 0.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
 /* ── 제출 버튼 ── */
 .submit-btn {
   width: 100%;
@@ -271,6 +304,138 @@
 
 .submit-btn:disabled {
   cursor: not-allowed;
+}
+
+.loading-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── 결과 카드 ── */
+.result-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.result-hero {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.body-type-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+
+.result-summary {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.result-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.result-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.2px;
+}
+
+.section-icon {
+  font-size: 13px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-icon.good  { background: rgba(72, 199, 142, 0.15); color: #2e9e6b; }
+.section-icon.bad   { background: rgba(229, 62, 62, 0.1);   color: #c53030; }
+.section-icon.item  { background: var(--accent-bg);          color: var(--accent); }
+.section-icon.color { background: rgba(237, 183, 0, 0.12);  color: #b7860b; }
+
+/* ── 태그 목록 ── */
+.tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.tag-good  { background: rgba(72, 199, 142, 0.12); color: #2e9e6b; }
+.tag-bad   { background: rgba(229, 62, 62, 0.08);  color: #c53030; }
+.tag-color { background: rgba(237, 183, 0, 0.1);   color: #b7860b; }
+
+/* ── 아이템 목록 ── */
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-row {
+  font-size: 15px;
+  color: var(--text-h);
+  padding: 10px 14px;
+  background: var(--code-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
 }
 
 /* ── 유틸 ── */
